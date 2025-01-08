@@ -6,7 +6,8 @@
         "php": "^8.4",
         "laravel/framework": "^11.0",
         "mongodb/laravel-mongodb": "^5.0",
-        "mateusjunges/laravel-kafka": "^2.0"
+        "mateusjunges/laravel-kafka": "^2.0",
+        "laravel/tinker": "^3.0"
     },
     "require-dev": {
         "pestphp/pest": "^3.0",
