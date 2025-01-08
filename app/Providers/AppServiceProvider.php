@@ -1,7 +1,17 @@
 <?php
+
 namespace App\Providers;
+
 use Illuminate\Support\ServiceProvider;
-class AppServiceProvider extends ServiceProvider {
-    public function register(): void {}
-    public function boot(): void {}
+use Laravel\Tinker\TinkerServiceProvider;
+
+class AppServiceProvider extends ServiceProvider
+{
+   public function register(): void
+   {
+      if ($this->app->runningInConsole()) {
+         $this->app->register(TinkerServiceProvider::class);
+      }
+   }
+   public function boot(): void {}
 }
