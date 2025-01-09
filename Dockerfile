@@ -12,7 +12,8 @@ RUN apt-get update && apt-get install -y \
    libpq-dev \
    libssl-dev \
    libzstd-dev \
-   pkg-config
+   pkg-config \
+   librdkafka-dev
 
 # Clear cache
 RUN apt-get clean && rm -rf /var/lib/apt/lists/*
@@ -22,6 +23,9 @@ RUN docker-php-ext-install pdo_pgsql mbstring exif pcntl bcmath gd
 
 # Install MongoDB extension
 RUN pecl install mongodb && docker-php-ext-enable mongodb
+
+# Install RDkafka extension
+RUN pecl install rdkafka && docker-php-ext-enable rdkafka
 
 # Get latest Composer
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
