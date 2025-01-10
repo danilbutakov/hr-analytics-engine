@@ -1,0 +1,57 @@
+version: '3.8'
+
+services:
+  app:
+    image: php:8.4-fpm
+    container_name: hr-app
+    volumes:
+      - .:/var/www
+    working_dir: /var/www
+    environment:
+      - DB_CONNECTION=pgsql
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_DATABASE=hr_analytics
+      - DB_USERNAME=sail
+      - DB_PASSWORD=password
+    networks:
+      - hr-network
+
+  postgres:
+    image: postgres:15
+    container_name: hr-postgres
+    environment:
+      - POSTGRES_DB=hr_analytics
+      - POSTGRES_USER=sail
+      - POSTGRES_PASSWORD=password
+    ports:
+      - "5434:5432" # Changed port to avoid conflict
+    networks:
+      - hr-network
+
+  mongodb:
+    image: mongo:latest
+    container_name: hr-mongodb
+    ports:
+      - "27017:27017"
+    networks:
+      - hr-network
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:latest
+    container_name: hr-clickhouse
+    ports:
+      - "8124:8123" # Changed port to avoid conflict
+    networks:
+      - hr-network
+
+  redis:
+    image: redis:alpine
+    ports:
+      - "6381:6379" # Changed port to avoid conflict
+    networks:
+      - hr-network
+
+networks:
+  hr-network:
+    driver: bridge
