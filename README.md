@@ -1,36 +1,36 @@
 # HR-Analytics Engine
 
-A distributed SaaS platform for HR departments to collect, analyze, and predict employee turnover and engagement using DDD, Event Sourcing, and modern PHP 8.4 features.
+Распределенная SaaS-платформа для HR-департаментов, предназначенная для сбора, анализа и прогнозирования текучести кадров и вовлеченности сотрудников с использованием DDD, Event Sourcing и современных возможностей PHP 8.4.
 
-## Project Overview
+## Обзор проекта
 
-HR-Analytics Engine is built to handle complex organizational data across multiple sources (time tracking, engagement surveys, LMS). It uses a modular monolith approach with Domain-Driven Design (DDD) to ensure business logic remains isolated and testable.
+HR-Analytics Engine создан для обработки сложных организационных данных из множества источников (учет рабочего времени, опросы вовлеченности, LMS). Проект использует подход "модульный монолит" с предметно-ориентированным проектированием (DDD) для обеспечения изоляции и тестируемости бизнес-логики.
 
-### Key Features
-- **DDD & Clean Architecture:** Separation of concerns into Domain, Application, and Infrastructure layers.
-- **Event Sourcing:** Every status change of an employee is recorded as a sequence of immutable events.
-- **PHP 8.4 Features:** Heavy use of Property Hooks, Readonly Classes, and modern syntax for clean code.
-- **Polyglot Persistence:** PostgreSQL for relational data (companies, users), MongoDB for flexible survey schemas, and ClickHouse for analytical reporting.
-- **Resilience:** Implements the Circuit Breaker pattern for external integrations and MongoDB availability.
+### Ключевые особенности
+- **DDD и Чистая архитектура:** Разделение ответственности на слои Domain, Application и Infrastructure.
+- **Event Sourcing:** Каждое изменение статуса сотрудника фиксируется как последовательность неизменяемых событий.
+- **Возможности PHP 8.4:** Активное использование Property Hooks, Readonly-классов и современного синтаксиса для чистоты кода.
+- **Polyglot Persistence:** PostgreSQL для реляционных данных (компании, пользователи), MongoDB для гибких схем опросов и ClickHouse для аналитической отчетности.
+- **Отказоустойчивость:** Реализация паттерна Circuit Breaker для внешних интеграций и обеспечения доступности MongoDB.
 
-## Tech Stack
-- **Language:** PHP 8.4
-- **Framework:** Laravel 11
-- **Databases:** PostgreSQL, MongoDB, ClickHouse
-- **Message Broker:** Apache Kafka
-- **Cache:** Redis
-- **Testing:** Pest PHP
-- **Infrastructure:** Docker, Kubernetes (Helm charts)
+## Стек технологий
+- **Язык:** PHP 8.4
+- **Фреймворк:** Laravel 11
+- **Базы данных:** PostgreSQL, MongoDB, ClickHouse
+- **Брокер сообщений:** Apache Kafka
+- **Кэш:** Redis
+- **Тестирование:** Pest PHP
+- **Инфраструктура:** Docker, Kubernetes (Helm чарты)
 
-## Architecture
+## Архитектура
 
-- `src/Domain`: Pure business logic (Entities, Value Objects, Domain Events).
-- `src/Application`: Use cases, DTOs, and Command handlers.
-- `src/Infrastructure`: Database implementations, Messaging, and External clients.
-- `app/Http`: Delivery mechanism (API controllers, Middleware).
+- `src/Domain`: Чистая бизнес-логика (сущности, объекты-значения, доменные события).
+- `src/Application`: Сценарии использования (use cases), DTO и обработчики команд.
+- `src/Infrastructure`: Реализации работы с БД, обмен сообщениями и внешние клиенты.
+- `app/Http`: Механизм доставки (API контроллеры, Middleware).
 
-## Personal Contribution
-- Designed the core DDD architecture and event-driven synchronization between services.
-- Implemented a custom Event Sourcing engine for employee lifecycle tracking.
-- Developed a robust Circuit Breaker component to handle high-latency external dependencies.
-- Configured complex CI/CD pipelines with static analysis (PHPStan Level 9) and Rector for automated refactoring.
+## Личный вклад
+- Проектирование ядра DDD-архитектуры и событийной синхронизации между сервисами.
+- Реализация собственного движка Event Sourcing для отслеживания жизненного цикла сотрудников.
+- Разработка надежного компонента Circuit Breaker для обработки внешних зависимостей с высокой задержкой.
+- Настройка сложных CI/CD конвейеров со статическим анализом (PHPStan Level 9) и Rector для автоматического рефакторинга.
