@@ -15,39 +15,21 @@ class Employee
         private string $status = 'active'
     ) {}
 
-    // PHP 8.4 Property Hooks (simulated for now, as I don't have the PHP 8.4 parser here)
-    /*
+    /**
+     * PHP 8.4 Property Hooks - demonstration of modern PHP features.
+     */
     public string $fullName {
         get => "{$this->firstName} {$this->lastName}";
     }
 
-    public string $status {
+    public string $currentStatus {
         get => $this->status;
         set {
-            if (!in_array($value, ['active', 'on_leave', 'terminated'])) {
-                throw new \InvalidArgumentException("Invalid status: {$value}");
+            $allowed = ['active', 'on_leave', 'terminated'];
+            if (!in_array($value, $allowed)) {
+                throw new \InvalidArgumentException("Invalid status: {$value}. Allowed: " . implode(', ', $allowed));
             }
             $this->status = $value;
         }
-    }
-    */
-
-    // Traditional getters/setters until PHP 8.4 environment is fully ready
-    public function getFullName(): string
-    {
-        return "{$this->firstName} {$this->lastName}";
-    }
-
-    public function getStatus(): string
-    {
-        return $this->status;
-    }
-
-    public function setStatus(string $status): void
-    {
-        if (!in_array($status, ['active', 'on_leave', 'terminated'])) {
-            throw new \InvalidArgumentException("Invalid status: {$status}");
-        }
-        $this->status = $status;
     }
 }
